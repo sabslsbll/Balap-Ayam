@@ -1,0 +1,496 @@
+
+/* ==============================
+   1. PENGATURAN DASAR
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #fff1d6, #ffe2e8);
+    min-height: 100vh;
+    color: #49352d;
+    padding: 25px 15px;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* ==============================
+   2. CONTAINER UTAMA
+============================== */
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 55px;
+    margin-bottom: 5px;
+}
+
+.header h1 {
+    color: #e8754f;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.header p {
+    margin-top: 10px;
+    color: #805c4b;
+    font-size: 15px;
+}
+
+
+/* ==============================
+   3. CARD DAN SCREEN
+============================== */
+
+.screen {
+    width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(100, 65, 40, 0.10);
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    color: #e8754f;
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+.card h3 {
+    color: #80513c;
+    margin: 20px 0 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    color: #795f53;
+    margin-bottom: 15px;
+}
+
+
+/* ==============================
+   4. TOMBOL
+============================== */
+
+.btn {
+    display: block;
+    width: 100%;
+    border: none;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 13px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.97);
+}
+
+.btn-primary {
+    background: #ed895e;
+    color: white;
+    box-shadow: 0 4px 10px rgba(237, 137, 94, 0.20);
+}
+
+.btn-secondary {
+    background: #ffe9dc;
+    color: #995c42;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==============================
+   5. INPUT DAN LABEL
+============================== */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: #79513f;
+}
+
+input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #f1d7c9;
+    border-radius: 11px;
+    outline: none;
+    font-size: 15px;
+    background: #fffdfb;
+}
+
+input:focus {
+    border-color: #ed895e;
+}
+
+
+/* ==============================
+   6. KODE ROOM
+============================== */
+
+.room-box {
+    background: #fff3e9;
+    border: 2px dashed #eda17e;
+    border-radius: 15px;
+    padding: 22px;
+    text-align: center;
+    margin: 22px 0;
+}
+
+.room-box p {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #a36a4f;
+    margin-bottom: 8px;
+}
+
+.room-box h1 {
+    font-size: 43px;
+    color: #e8754f;
+    letter-spacing: 8px;
+}
+
+.room-box h2 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+
+/* ==============================
+   7. PILIH KARAKTER AYAM
+============================== */
+
+.chicken-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0 20px;
+}
+
+.chicken-choice {
+    width: 65px;
+    height: 65px;
+    border: 2px solid #f5dfd2;
+    border-radius: 14px;
+    background: #fff4ec;
+    font-size: 32px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chicken-choice:hover {
+    transform: scale(1.08);
+}
+
+.chicken-choice.selected {
+    border: 3px solid #e8754f;
+    background: #ffe0cf;
+}
+
+
+/* ==============================
+   8. DAFTAR PEMAIN
+============================== */
+
+.player-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff4ed;
+    padding: 13px 15px;
+    border-radius: 11px;
+    margin: 9px 0;
+    color: #80513c;
+    font-weight: bold;
+}
+
+.waiting-info {
+    text-align: center;
+    background: #fff3e2;
+    color: #b27644;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   9. HEADER PERMAINAN
+============================== */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #fff3e9;
+    padding: 13px 15px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #a15f43;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   10. KOTAK PERTANYAAN
+============================== */
+
+.question-box {
+    background: #fff3e9;
+    border-left: 6px solid #ed895e;
+    border-radius: 12px;
+    padding: 23px;
+    margin-bottom: 20px;
+}
+
+.question-box h2 {
+    font-size: 21px;
+    line-height: 1.6;
+    color: #654537;
+    margin: 0;
+}
+
+
+/* ==============================
+   11. PILIHAN JAWABAN
+============================== */
+
+.answer-choices {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.answer-button {
+    width: 100%;
+    padding: 15px 18px;
+    text-align: left;
+    background: #fff7f1;
+    color: #684a3c;
+    border: 2px solid #f1d8c9;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.answer-button:hover:not(:disabled) {
+    border-color: #ed895e;
+    background: #ffecdf;
+}
+
+.answer-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   12. FEEDBACK JAWABAN
+============================== */
+
+.feedback {
+    min-height: 25px;
+    text-align: center;
+    font-weight: bold;
+    color: #b66c45;
+}
+
+
+/* ==============================
+   13. ARENA BALAP
+============================== */
+
+.race-heading {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.race-heading h3 {
+    font-size: 22px;
+    color: #e8754f;
+}
+
+.race-heading p {
+    font-size: 13px;
+}
+
+.race-row {
+    margin-bottom: 17px;
+}
+
+.race-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.race-lane {
+    height: 48px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #dcb98e;
+    border-radius: 12px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #fce7c8 0px,
+        #fce7c8 35px,
+        #fff5e3 35px,
+        #fff5e3 70px
+    );
+}
+
+.race-lane::after {
+    content: "🏁";
+    position: absolute;
+    right: 3px;
+    top: 2px;
+    font-size: 27px;
+}
+
+.race-chicken {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    font-size: 27px;
+    z-index: 2;
+    transition: left 0.6s ease;
+}
+
+
+/* ==============================
+   14. HASIL PERMAINAN
+============================== */
+
+.result-icon {
+    text-align: center;
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+#resultScreen .card > h2,
+#resultScreen .card > p {
+    text-align: center;
+}
+
+#finalLeaderboard {
+    margin-top: 20px;
+}
+
+#finalLeaderboard .player-item:first-child {
+    background: #fff0bf;
+    border: 2px solid #efc85d;
+}
+
+
+/* ==============================
+   15. PESAN
+============================== */
+
+.message {
+    text-align: center;
+    color: #c45142;
+    font-weight: bold;
+    margin-top: 15px;
+    min-height: 22px;
+}
+
+
+/* ==============================
+   16. RESPONSIVE HP
+============================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 18px 12px;
+    }
+
+    .header h1 {
+        font-size: 29px;
+    }
+
+    .logo {
+        font-size: 45px;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 17px;
+    }
+
+    .card h2 {
+        font-size: 22px;
+    }
+
+    .room-box h1 {
+        font-size: 34px;
+    }
+
+    .question-box h2 {
+        font-size: 18px;
+    }
+
+    .game-header {
+        font-size: 12px;
+    }
+
+    .chicken-choice {
+        width: 55px;
+        height: 55px;
+        font-size: 27px;
+    }
+
+}

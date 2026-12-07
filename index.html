@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Balap Ayam Multiplayer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">🐔</div>
+            <h1>BALAP AYAM</h1>
+            <p>
+                Belajar Adab Makan dan Minum
+                Sambil Balapan!
+            </p>
+        </header>
+
+
+        <!-- BERANDA -->
+        <section id="homeScreen" class="screen">
+
+            <div class="card">
+                <h2>Selamat Datang!</h2>
+
+                <p>
+                    Ayo ikuti perlombaan ayam sambil
+                    menjawab pertanyaan tentang adab
+                    makan dan minum.
+                </p>
+
+                <button id="hostButton" class="btn btn-primary">
+                    👩‍🏫 Masuk sebagai Guru
+                </button>
+
+                <button id="studentButton" class="btn btn-secondary">
+                    🐣 Masuk sebagai Siswa
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN GURU -->
+        <section id="hostScreen" class="screen hidden">
+
+            <div class="card">
+
+                <h2>👩‍🏫 Ruang Guru</h2>
+
+                <p>
+                    Buat ruang permainan dan bagikan
+                    kode room kepada siswa.
+                </p>
+
+                <button id="createRoomButton" class="btn btn-primary">
+                    + Buat Room
+                </button>
+
+                <div id="hostRoomInfo" class="hidden">
+
+                    <div class="room-box">
+                        <p>KODE ROOM</p>
+
+                        <h1 id="roomCodeDisplay">
+                            ABC123
+                        </h1>
+
+                        <p>
+                            Bagikan kode ini kepada siswa.
+                        </p>
+                    </div>
+
+                    <h3>Daftar Siswa</h3>
+
+                    <div id="hostPlayerList">
+                        Belum ada siswa yang bergabung.
+                    </div>
+
+                    <button
+                        id="startGameButton"
+                        class="btn btn-primary"
+                        disabled
+                    >
+                        🚀 Mulai Permainan
+                    </button>
+
+                </div>
+
+                <button class="btn btn-secondary backButton">
+                    Kembali
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN SISWA -->
+        <section id="joinScreen" class="screen hidden">
+
+            <div class="card">
+
+                <h2>🐣 Gabung Permainan</h2>
+
+                <p>
+                    Masukkan nama dan kode room
+                    yang diberikan oleh guru.
+                </p>
+
+                <label for="playerName">
+                    Nama Siswa
+                </label>
+
+                <input
+                    type="text"
+                    id="playerName"
+                    placeholder="Masukkan nama kamu"
+                    maxlength="25"
+                >
+
+                <label for="roomCodeInput">
+                    Kode Room
+                </label>
+
+                <input
+                    type="text"
+                    id="roomCodeInput"
+                    placeholder="Contoh: ABC123"
+                    maxlength="6"
+                >
+
+                <label>
+                    Pilih Karakter Ayam
+                </label>
+
+                <div id="chickenChoices" class="chicken-choices">
+
+                    <button
+                        class="chicken-choice selected"
+                        data-chicken="🐔"
+                        type="button"
+                    >🐔</button>
+
+                    <button
+                        class="chicken-choice"
+                        data-chicken="🐓"
+                        type="button"
+                    >🐓</button>
+
+                    <button
+                        class="chicken-choice"
+                        data-chicken="🐣"
+                        type="button"
+                    >🐣</button>
+
+                    <button
+                        class="chicken-choice"
+                        data-chicken="🐤"
+                        type="button"
+                    >🐤</button>
+
+                    <button
+                        class="chicken-choice"
+                        data-chicken="🐥"
+                        type="button"
+                    >🐥</button>
+
+                    <button
+                        class="chicken-choice"
+                        data-chicken="🦃"
+                        type="button"
+                    >🦃</button>
+
+                </div>
+
+                <button id="joinRoomButton" class="btn btn-primary">
+                    Gabung Room
+                </button>
+
+                <button class="btn btn-secondary backButton">
+                    Kembali
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- RUANG TUNGGU -->
+        <section id="lobbyScreen" class="screen hidden">
+
+            <div class="card">
+
+                <h2>🐣 Ruang Tunggu</h2>
+
+                <p>
+                    Kamu berhasil bergabung
+                    dengan permainan!
+                </p>
+
+                <div class="room-box">
+                    <p>KODE ROOM</p>
+                    <h2 id="lobbyRoomCode"></h2>
+                </div>
+
+                <h3>Daftar Pemain</h3>
+
+                <div id="lobbyPlayerList"></div>
+
+                <div class="waiting-info">
+                    ⏳ Menunggu guru memulai permainan...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN PERMAINAN -->
+        <section id="gameScreen" class="screen hidden">
+
+            <div class="card">
+
+                <div class="game-header">
+
+                    <span id="questionNumber">
+                        Pertanyaan 1/15
+                    </span>
+
+                    <span id="gameRoomCode">
+                        Room: ABC123
+                    </span>
+
+                </div>
+
+                <div class="question-box">
+
+                    <h2 id="questionText">
+                        Pertanyaan akan muncul di sini.
+                    </h2>
+
+                </div>
+
+                <div id="answerChoices" class="answer-choices"></div>
+
+                <p id="answerFeedback" class="feedback"></p>
+
+                <div class="race-heading">
+                    <h3>🏁 Arena Balap Ayam</h3>
+                    <p>Siapa yang paling cepat mencapai garis akhir?</p>
+                </div>
+
+                <div id="raceTrack"></div>
+
+                <!-- TOMBOL KHUSUS GURU -->
+                <div id="hostGameControls" class="hidden">
+
+                    <button
+                        id="nextQuestionButton"
+                        class="btn btn-primary"
+                    >
+                        Pertanyaan Berikutnya
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN HASIL -->
+        <section id="resultScreen" class="screen hidden">
+
+            <div class="card">
+
+                <div class="result-icon">
+                    🏆
+                </div>
+
+                <h2>Balapan Selesai!</h2>
+
+                <p>
+                    Berikut hasil akhir perlombaan
+                    Balap Ayam.
+                </p>
+
+                <div id="finalLeaderboard"></div>
+
+                <button
+                    id="backHomeButton"
+                    class="btn btn-primary"
+                >
+                    Kembali ke Beranda
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PESAN ERROR / INFORMASI -->
+        <div id="message" class="message"></div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
